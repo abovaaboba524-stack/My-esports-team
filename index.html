@@ -120,5 +120,214 @@
     .partner-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px 16px; text-align: center; }
     .partner-name { font-family: 'Oswald', sans-serif; font-size: 20px; letter-spacing: 1px; margin-bottom: 4px; }
     .partner-role { font-size: 11px; color: var(--muted); letter-spacing: 1.5px; text-transform: uppercase; }
+    footer { border-top: 1px solid var(--border); padding: 28px 0 40px; margin-top: 20px; color: var(--muted); font-size: 13px; }
+    .footer-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+    .footer-links { display: flex; gap: 18px; color: #ccc; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand"><div class="brand-icon">🦁</div><span>XF0RZ ESPORTS</span></a>
+      <div class="nav-actions">
+        <a href="#contacts" class="icon-btn">✈️</a>
+        <a href="#roster" class="icon-btn">👥</a>
+        <a href="#stats" class="icon-btn active">🏆</a>
+        <button class="burger-btn" id="burgerBtn">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-menu" id="mobileMenu">
+    <a href="#roster">Основной состав</a>
+    <a href="#academy">Академия</a>
+    <a href="#staff">Тренеры и персонал</a>
+    <a href="#matches">Матчи</a>
+    <a href="#stats">Статистика</a>
+    <a href="#news">Новости</a>
+    <a href="#partners">Партнёры</a>
+  </nav>
+
+  <main class="container">
+    <section>
+      <div class="eyebrow">XF0RZ ESPORTS · EST. 2026</div>
+      <h1>НАША КОМАНДА</h1>
+      <p class="subtitle">Игроки, характеры и люди, которые представляют организацию на турнирах.</p>
+      <div class="hero-card">
+        <div class="hero-tag">ONE TEAM. ONE STANDARD.</div>
+        <div class="hero-title">BUILT<br>TO WIN.</div>
+        <p class="hero-desc">Сила каждого и слаженная работа одной команды на каждом раунде.</p>
+        <a href="#roster" class="btn-gold">ПОЗНАКОМИТЬСЯ ↗</a>
+      </div>
+    </section>
+
+    <section id="roster">
+      <div class="eyebrow">MAIN ROSTER</div>
+      <div class="section-head">
+        <h2>ОСНОВНОЙ СОСТАВ</h2>
+        <div class="counter" id="mainCount">05<span>PLAYERS</span></div>
+      </div>
+      <div class="lineup-box">
+        <div class="lineup-top">
+          <div><div class="lineup-label">THE OFFICIAL LINEUP</div><div class="lineup-sub">XF0RZ ESPORTS</div></div>
+          <div class="counter" id="mainCountBox">05<span>PLAYERS</span></div>
+        </div>
+        <div class="players-grid" id="mainRosterGrid"></div>
+      </div>
+    </section>
+
+    <section id="academy">
+      <div class="eyebrow">NEXT GENERATION</div>
+      <div class="section-head">
+        <h2>XF0RZ ACADEMY</h2>
+        <div class="counter" id="academyCount">05<span>PLAYERS</span></div>
+      </div>
+      <p class="subtitle">Растим новое поколение игроков и готовим будущих представителей основного состава.</p>
+      <div class="lineup-box">
+        <div class="lineup-top">
+          <div><div class="lineup-label">THE OFFICIAL LINEUP</div><div class="lineup-sub">XF0RZ ACADEMY</div></div>
+          <div class="counter" id="academyCountBox">05<span>PLAYERS</span></div>
+        </div>
+        <div class="players-grid" id="academyRosterGrid"></div>
+      </div>
+    </section>
+
+    <section id="staff">
+      <div class="eyebrow">STAFF</div>
+      <div class="section-head"><h2>ТРЕНЕРЫ И ПЕРСОНАЛ</h2><div class="counter">01<span>MEMBER</span></div></div>
+      <div id="staffContainer"></div>
+    </section>
+
+    <section id="matches">
+      <div class="eyebrow">LATEST RESULTS</div>
+      <div class="section-head"><h2>МАТЧИ</h2></div>
+      <div id="matchesList"></div>
+    </section>
+
+    <section id="stats">
+      <div class="eyebrow">PERFORMANCE DATA</div>
+      <div class="section-head"><h2>СТАТИСТИКА</h2></div>
+      <p class="subtitle">Общие результаты команды и соотношение побед и поражений.</p>
+      <div class="stats-grid" id="statsGrid"></div>
+    </section>
+
+    <section id="news">
+      <div class="eyebrow">FROM THE CAMP</div>
+      <div class="section-head"><h2>ПОСЛЕДНИЕ НОВОСТИ</h2></div>
+      <div id="newsList"></div>
+    </section>
+
+    <section id="partners">
+      <div class="eyebrow">WITH US</div>
+      <div class="section-head"><h2>ПАРТНЁРЫ</h2></div>
+      <p class="subtitle">Компании и проекты, которые поддерживают нашу команду.</p>
+      <div class="partners-grid" id="partnersGrid"></div>
+    </section>
+  </main>
+
+  <footer id="contacts">
+    <div class="container">
+      <div class="footer-top">
+        <div class="brand"><div class="brand-icon">🦁</div><span>XF0RZ ESPORTS</span></div>
+        <div>© 2026 XF0RZ · Standoff 2</div>
+      </div>
+      <div class="footer-links">
+        <a href="https://t.me/" target="_blank">Telegram</a>
+        <a href="https://vk.com/" target="_blank">VK</a>
+        <a href="https://t.me/" target="_blank">Связь и заказы</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const SITE_DATA = {
+      teamTag: "XF0RZ",
+      mainRoster: [
+        { nick: "kayzzz", role: "Капитан", verified: true, pro: true },
+        { nick: "Mr_TPEVOP", role: "Снайпер", verified: true, pro: true },
+        { nick: "Игрок 3", role: "Рифлер", verified: true, pro: false },
+        { nick: "Игрок 4", role: "Энтри", verified: true, pro: false },
+        { nick: "Игрок 5", role: "Саппорт", verified: true, pro: false }
+      ],
+      academyRoster: [
+        { nick: "player", role: "Игрок", verified: true, pro: true },
+        { nick: "Академик 2", role: "Игрок", verified: true, pro: false },
+        { nick: "Академик 3", role: "Игрок", verified: true, pro: false },
+        { nick: "Академик 4", role: "Игрок", verified: true, pro: true },
+        { nick: "Академик 5", role: "Игрок", verified: true, pro: false }
+      ],
+      staff: { nick: "Tweek", fullName: "Главный тренер", kd: "1.47", wr: "70%" },
+      matches: [
+        { league: "Лига · Play-off", opponent: "Team Rival", date: "24.11.2026", score: "2 : 0", result: "win" },
+        { league: "Квалификация", opponent: "Cyber Squad", date: "19.11.2026", score: "1 : 2", result: "loss" }
+      ],
+      stats: { wins: 6006, losses: 2574 },
+      news: [
+        { date: "08.11.2026", title: "Новый тренер", text: "Tweek официально присоединился к XF0RZ ESPORTS в качестве главного тренера состава." }
+      ],
+      partners: [
+        { name: "ОРГАНИЗАЦИЯ", role: "Генеральный партнёр" },
+        { name: "CF RANKING", role: "Турнирная платформа" }
+      ]
+    };
+
+    function renderPlayers(list, id) {
+      document.getElementById(id).innerHTML = list.map((p, i) => `
+        <div class="player-card">
+          <div class="player-num">${String(i + 1).padStart(2, '0')}</div>
+          <div class="jersey">${SITE_DATA.teamTag}</div>
+          <div class="player-nick">${p.nick}${p.verified ? '<span class="verified">✓</span>' : ''}</div>
+          <div class="player-role">${p.role}</div>
+          ${p.pro ? '<div class="badge-pro">👑 PRO</div>' : ''}
+        </div>
+      `).join('');
+    }
+
+    renderPlayers(SITE_DATA.mainRoster, 'mainRosterGrid');
+    renderPlayers(SITE_DATA.academyRoster, 'academyRosterGrid');
+
+    const mLen = String(SITE_DATA.mainRoster.length).padStart(2, '0');
+    const aLen = String(SITE_DATA.academyRoster.length).padStart(2, '0');
+    document.getElementById('mainCount').innerHTML = `${mLen}<span>PLAYERS</span>`;
+    document.getElementById('mainCountBox').innerHTML = `${mLen}<span>PLAYERS</span>`;
+    document.getElementById('academyCount').innerHTML = `${aLen}<span>PLAYERS</span>`;
+    document.getElementById('academyCountBox').innerHTML = `${aLen}<span>PLAYERS</span>`;
+
+    document.getElementById('staffContainer').innerHTML = `
+      <div class="staff-card">
+        <div class="staff-banner"><div class="staff-jersey">${SITE_DATA.teamTag}</div></div>
+        <div class="staff-body">
+          <div class="eyebrow" style="margin-bottom:4px;">ПЕРСОНАЛ</div>
+          <div class="staff-tags"><strong style="font-size:22px;">${SITE_DATA.staff.nick}</strong><span class="tag-outline">👑 PRO</span><span class="tag-outline">✓ VERIFIED</span></div>
+          <div style="color:var(--muted);font-size:14px;">${SITE_DATA.staff.fullName}</div>
+          <div class="staff-stats"><div>K/D <strong>${SITE_DATA.staff.kd}</strong></div><div>WR <strong>${SITE_DATA.staff.wr}</strong></div></div>
+        </div>
+      </div>`;
+
+    document.getElementById('matchesList').innerHTML = SITE_DATA.matches.map(m => `
+      <div class="match-item">
+        <div><div class="match-league">${m.league}</div><div class="match-teams">${SITE_DATA.teamTag} <span>VS</span> ${m.opponent}</div><div class="match-date">${m.date}</div></div>
+        <div class="match-score ${m.result}">${m.score}</div>
+      </div>`).join('');
+
+    const total = SITE_DATA.stats.wins + SITE_DATA.stats.losses;
+    const winP = Math.round((SITE_DATA.stats.wins / total) * 100);
+    document.getElementById('statsGrid').innerHTML = `
+      <div class="stat-card full"><div class="stat-title">Всего матчей</div><div class="stat-value">${total.toLocaleString('ru-RU')}</div><div class="winrate-bar"><div class="winrate-fill" style="width:${winP}%"></div></div></div>
+      <div class="stat-card"><div class="stat-title">Победы · ${winP}%</div><div class="stat-value green">${SITE_DATA.stats.wins.toLocaleString('ru-RU')}</div></div>
+      <div class="stat-card"><div class="stat-title">Поражения · ${100 - winP}%</div><div class="stat-value red">${SITE_DATA.stats.losses.toLocaleString('ru-RU')}</div></div>`;
+
+    document.getElementById('newsList').innerHTML = SITE_DATA.news.map(n => `
+      <article class="news-card"><div class="news-meta">НОВОСТИ · ${n.date}</div><div class="news-title">${n.title}</div><p class="news-text">${n.text}</p></article>`).join('');
+
+    document.getElementById('partnersGrid').innerHTML = SITE_DATA.partners.map(p => `
+      <div class="partner-card"><div class="partner-name">${p.name}</div><div class="partner-role">${p.role}</div></div>`).join('');
+
+    const burger = document.getElementById('burgerBtn'), menu = document.getElementById('mobileMenu');
+    burger.onclick = () => menu.classList.toggle('open');
+    menu.querySelectorAll('a').forEach(a => a.onclick = () => menu.classList.remove('open'));
+  </script>
+</body>
+</html>
 
     
