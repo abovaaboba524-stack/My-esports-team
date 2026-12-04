@@ -1,7 +1,14 @@
 {
   "name": "my-esports-team",
   "compatibility_date": "2026-12-04",
+  "main": "worker.js",
   "assets": {
     "directory": "."
-  }
+  },
+  "kv_namespaces": [
+    {
+      "binding": "ESPORTS_DB",
+      "id": "ВСТАВЬТЕ_ВАШ_ID_СЮДА"
+    }
+  ]
 }
