@@ -15,7 +15,7 @@ ck = () => { it.ok = false; r.remove(); };
     sv.onclick = async () => {
       sv.textContent = 'СОХРАНЕНИЕ...';
       const payload = { teamTag: iTag.value, mainRoster: getM(), academyRoster: getA(), staff: { nick: sN.value, fullName: sF.value, kd: sK.value, wr: sW.value }, stats: { wins: Number(wI.value) || 0, losses: Number(lI.value) || 0 }, matches: mR.filter(x => x.ok).map(x => ({ league: x.lg.value, opponent: x.op.value, date: x.dt.value, score: x.sc.value, result: x.sel.value })), news: nR.filter(x => x.ok).map(x => ({ date: x.dt.value, title: x.tt.value, text: x.tx.value })), partners: pR.filter(x => x.ok).map(x => ({ name: x.nm.value, role: x.rl.value })) };
-      (const resp = await fetch('/api/data', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Admin-Pass': pass }, body: JSON.stringify(payload) });
+ const resp = await fetch('/api/data', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Admin-Pass': pass }, body: JSON.stringify(payload) });
 if (resp.ok) { alert('Сохранено!'); location.reload(); } else { pass = ''; alert('Неверный пароль!'); sv.textContent = 'СОХРАНИТЬ ИЗМЕНЕНИЯ НА САЙТ'; }
 };
 w.appendChild(sv); modal.appendChild(w);
