@@ -3,7 +3,8 @@
   "compatibility_date": "2026-12-04",
   "main": "worker.js",
   "assets": {
-    "directory": "."
+    "directory": ".",
+    "binding": "ASSETS"
   },
   "kv_namespaces": [
     {
